@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bone: #f4efe6;
+  --bone-light: #faf7f1;
+  --bone-dark: #e8e0ce;
+  --ink: #14181f;
+  --ink-soft: #2a2f38;
+  --ink-mute: #5a6068;
+  --clay: #c2553d;
+  --clay-deep: #9e3e29;
+  --clay-light: #e8b5a6;
+  --sage: #6b7e6e;
+  --sage-light: #a8b5a9;
+  --mist: #e5dcc9;
+  --line: rgba(20, 24, 31, 0.12);
+  --line-strong: rgba(20, 24, 31, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bone);
+  color: var(--ink);
+  font-feature-settings: "ss01", "ss02", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Paper grain — subtle */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.09 0 0 0 0 0.12 0 0 0 0.7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ─── Type primitives ────────────────────────────────────────────── */
+
+.display {
+  font-family: var(--font-display), Georgia, serif;
+  font-feature-settings: "ss01", "ss02";
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.display-italic {
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 60;
+  letter-spacing: -0.045em;
+}
+
+.label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-feature-settings: "tnum";
+}
+
+/* ─── Hairlines ──────────────────────────────────────────────────── */
+
+.hairline {
+  border-color: var(--line);
+}
+
+.hairline-strong {
+  border-color: var(--line-strong);
+}
+
+.rule {
+  height: 1px;
+  background: var(--line);
+}
+
+/* ─── Marginalia ─────────────────────────────────────────────────── */
+
+.marginalia {
+  color: var(--ink-mute);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+}
+
+/* ─── Selection ──────────────────────────────────────────────────── */
+
+::selection {
+  background: var(--clay-light);
+  color: var(--ink);
+}
+
+/* ─── Custom scrollbar ───────────────────────────────────────────── */
+
+.scrollbar-quiet::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-quiet::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-quiet::-webkit-scrollbar-thumb {
+  background: rgba(20, 24, 31, 0.18);
+  border-radius: 4px;
+}
+.scrollbar-quiet::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 24, 31, 0.32);
+}
+
+/* ─── Reusable card surface ──────────────────────────────────────── */
+
+.surface {
+  background: var(--bone-light);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.surface-elevated {
+  background: var(--bone-light);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  box-shadow: 0 24px 60px -30px rgba(20, 24, 31, 0.18);
+}
